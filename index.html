@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Valentine With My Love ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Virtual Space Background */
+        #space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: starsRotate 200s linear infinite;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes starsRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .virtual-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 2;
+            perspective: 1000px;
+        }
+
+        /* 3D Header */
+        .header-3d {
+            text-align: center;
+            margin-bottom: 50px;
+            transform-style: preserve-3d;
+            animation: headerFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes headerFloat {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .glitch-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #fff;
+            text-shadow: 
+                3px 3px 0 #ff4d6d,
+                -3px -3px 0 #4dffff,
+                0 0 20px #ff4d6d;
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            2%, 64% { transform: skew(0deg, 0deg); }
+            4%, 60% { transform: skew(2deg, 1deg); text-shadow: -3px -3px 0 #ff4d6d, 3px 3px 0 #4dffff; }
+            62% { transform: skew(-2deg, -1deg); text-shadow: 3px -3px 0 #ff4d6d, -3px 3px 0 #4dffff; }
+        }
+
+        .subtitle-3d {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff4d6d, #ffb3c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 10px;
+        }
+
+        /* Virtual Gallery 3D */
+        .gallery-3d {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d {
+            width: 250px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(180deg) translateZ(20px);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .card-front i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); color: #ffe3e3; }
+        }
+
+        .card-back {
+            background: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 3px solid #ff4d6d;
+        }
+
+        .card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder-3d {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ffd6e0, #ffb3c6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ff4d6d;
+            font-size: 0.9rem;
+        }
+
+        /* Virtual Date Room */
+        .date-room {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 77, 109, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .date-room::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,77,109,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .date-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .date-message {
+            color: white;
+        }
+
+        .date-message h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff4d6d, #ffd6e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .date-message p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .candle-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .candle {
+            width: 30px;
+            height: 100px;
+            background: linear-gradient(to top, #ffd700, #ffa500);
+            border-radius: 15px 15px 5px 5px;
+            position: relative;
+            animation: flicker 3s infinite;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 5px;
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(circle, #ffae42, transparent 70%);
+            border-radius: 50%;
+            animation: flame 1s ease-in-out infinite;
+        }
+
+        .candle::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            width: 10px;
+            height: 20px;
+            background: radial-gradient(circle, #fff, #ffae42);
+            border-radius: 50%;
+            filter: blur(3px);
+            animation: flameGlow 1s ease-in-out infinite;
+        }
+
+        @keyframes flame {
+            0%, 100% { transform: scale(1) translateY(0); opacity: 0.8; }
+            50% { transform: scale(1.2) translateY(-5px); opacity: 1; }
+        }
+
+        @keyframes flameGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Virtual Love Letter */
+        .hologram-letter {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 2px solid rgba(255, 77, 109, 0.2);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: hologramFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes hologramFloat {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(2deg); }
+        }
+
+        .hologram-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, #ff4d6d, #4dffff, #ff4d6d) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderRotate 4s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(360deg); }
+        }
+
+        .letter-content-virtual {
+            color: white;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        /* Virtual Reality Buttons */
+        .vr-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .vr-btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 77, 109, 0.2);
+            color: white;
+            border: 2px solid #ff4d6d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .vr-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 77, 109, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .vr-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .vr-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ff4d6d;
+        }
+
+        /* Virtual Memory Wall */
+        .memory-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .memory-item {
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .memory-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #ff4d6d;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.3);
+        }
+
+        .memory-item i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+        }
+
+        /* Countdown 3D */
+        .countdown-3d {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            transform-style: preserve-3d;
+            animation: countdownFloat 5s ease-in-out infinite;
+        }
+
+        .countdown-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #ff4d6d;
+        }
+
+        .timer-3d {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .timer-block {
+            perspective: 500px;
+        }
+
+        .timer-cube {
+            width: 100px;
+            height: 120px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cubeRotate 10s infinite linear;
+        }
+
+        @keyframes cubeRotate {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100px;
+            height: 120px;
+            background: rgba(255, 77, 109, 0.2);
+            border: 2px solid #ff4d6d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .cube-front { transform: translateZ(50px); }
+        .cube-back { transform: rotateY(180deg) translateZ(50px); }
+        .cube-right { transform: rotateY(90deg) translateZ(50px); }
+        .cube-left { transform: rotateY(-90deg) translateZ(50px); }
+        .cube-top { transform: rotateX(90deg) translateZ(50px); }
+        .cube-bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+        .timer-number-3d {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff4d6d;
+        }
+
+        .timer-label-3d {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Music Visualizer */
+        .music-visualizer {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            padding: 20px 30px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #ff4d6d;
+        }
+
+        .visualizer-bars {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            height: 50px;
+        }
+
+        .bar {
+            width: 5px;
+            height: 20px;
+            background: linear-gradient(to top, #ff4d6d, #ffb3c6);
+            border-radius: 5px;
+            animation: visualize 0.5s ease-in-out infinite;
+        }
+
+        @keyframes visualize {
+            0%, 100% { height: 20px; }
+            50% { height: 50px; }
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .glitch-text {
+                font-size: 3rem;
+            }
+            
+            .date-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-3d {
+                width: 200px;
+                height: 250px;
+            }
+            
+            .timer-cube {
+                width: 70px;
+                height: 90px;
+            }
+            
+            .cube-face {
+                width: 70px;
+                height: 90px;
+            }
+            
+            .cube-front { transform: translateZ(35px); }
+            .cube-back { transform: rotateY(180deg) translateZ(35px); }
+            .cube-right { transform: rotateY(90deg) translateZ(35px); }
+            .cube-left { transform: rotateY(-90deg) translateZ(35px); }
+            .cube-top { transform: rotateX(90deg) translateZ(35px); }
+            .cube-bottom { transform: rotateX(-90deg) translateZ(35px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Space Background -->
+    <div id="space-background">
+        <div class="stars" id="stars"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- YouTube Audio (hidden) -->
+    <div style="width:0; height:0; overflow:hidden;">
+        <iframe id="youtubeAudio" width="0" height="0" src="https://www.youtube.com/embed/xS_E7WzPjvE?autoplay=1&loop=1&playlist=xS_E7WzPjvE&enablejsapi=1" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <div class="virtual-container">
+        <!-- 3D Header -->
+        <div class="header-3d">
+            <h1 class="glitch-text">Virtual Valentine</h1>
+            <div class="subtitle-3d">With My Lovely Girlfriend</div>
+        </div>
+
+        <!-- Music Visualizer -->
+        <div class="music-visualizer">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="color: #ff4d6d; font-size: 1.5rem;">🎵</span>
+                <div>
+                    <div style="color: white; font-weight: 600;">Love Me - JMSN</div>
+                    <div style="color: #aaa; font-size: 0.8rem;">Virtual Date Playlist</div>
+                </div>
+            </div>
+            <div class="visualizer-bars">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <!-- 3D Gallery -->
+        <div class="gallery-3d">
+            <!-- Card 1 -->
+            <div class="card-3d">
+                <div class="card-face card-front">
+                    <i>❤️</i>
+                    <span>Memory 1</span>
+                </div>
+                <div class="card-face card-back">
+                    <img src="IMG_6962.jpg" alt="First Date" onerror="this.src='https://placehold.co/200x250/ff9a9e/white?text=Foto+1'">
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-3d">
+                <div class="card-face card-front">
+                    <i>💕</i>
+                    <span>Memory 2</span>
+                </div>
+                <div class="card-face card-back">
+                    <img src="IMG_5613.jpg" alt="Romantic Moment" onerror="this.src='https://placehold.co/200x250/fad0c4/white?text=Foto+2'">
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-3d">
+                <div class="card-face card-front">
+                    <i>💖</i>
+                    <span>Memory 3</span>
+                </div>
+                <div class="card-face card-back">
+                    <img src="IMG_5023.jpg" alt="Special Day" onerror="this.src='https://placehold.co/200x250/ffb6c1/white?text=Foto+3'">
+                </div>
+            </div>
+        </div>
+
+        <!-- Virtual Date Room -->
+        <div class="date-room">
+            <div class="date-content">
+                <div class="date-message">
+                    <h2>💑 Virtual Date Night</h2>
+                    <p>Bayangkan kita sedang duduk bersama di sini, ditemani cahaya lilin dan lagu romantis. Aku merindukanmu dan tidak sabar untuk bertemu dalam dunia nyata.</p>
+                    <div class="candle-container">
+                        <div class="candle"></div>
+                        <div class="candle"></div>
+                        <div class="candle"></div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 8rem; color: #ff4d6d; animation: heartBeat 2s infinite;">❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hologram Love Letter -->
+        <div class="hologram-letter">
+            <div class="letter-content-virtual">
+                <span style="font-size: 2rem; display: block; margin-bottom: 20px;">💌</span>
+                My Dearest Love,
+                
+                Dalam dunia virtual ini, aku ingin kau merasakan betapa nyatanya cintaku. Setiap pixel, setiap animasi, dan setiap kata yang tertulis di sini adalah representasi dari perasaanku yang tulus.
+                
+                Kau adalah bintang paling terang di alam semestaku. Meski kita terpisah jarak, hatiku selalu bersamamu.
+                
+                I Love You More Than The Whole Universe ❤️
+                <span style="display: block; margin-top: 30px; font-family: 'Great Vibes'; font-size: 2rem;">Your Love</span>
+            </div>
+        </div>
+
+        <!-- VR Controls -->
+        <div class="vr-controls">
+            <button class="vr-btn" onclick="showVirtualHug()">🤗 Virtual Hug</button>
+            <button class="vr-btn" onclick="showVirtualKiss()">💋 Virtual Kiss</button>
+            <button class="vr-btn" onclick="createStarShower()">✨ Star Shower</button>
+        </div>
+
+        <div id="vrMessage" style="text-align: center; color: #ff4d6d; font-size: 1.5rem; margin: 20px 0; min-height: 60px;"></div>
+
+        <!-- Memory Wall -->
+        <h2 style="color: white; text-align: center; margin: 40px 0 20px; font-size: 2rem;">💾 Virtual Memory Wall</h2>
+        <div class="memory-wall">
+            <div class="memory-item" onclick="showMemory(1)">
+                <i>📅</i>
+                <span>First Meet</span>
+            </div>
+            <div class="memory-item" onclick="showMemory(2)">
+                <i>🎂</i>
+                <span>Birthday</span>
+            </div>
+            <div class="memory-item" onclick="showMemory(3)">
+                <i>🌴</i>
+                <span>Vacation</span>
+            </div>
+            <div class="memory-item" onclick="showMemory(4)">
+                <i>🎬</i>
+                <span>Movie Night</span>
+            </div>
+            <div class="memory-item" onclick="showMemory(5)">
+                <i>🍽️</i>
+                <span>Dinner Date</span>
+            </div>
+            <div class="memory-item" onclick="showMemory(6)">
+                <i>💍</i>
+                <span>Special Moment</span>
+            </div>
+        </div>
+
+        <!-- 3D Countdown -->
+        <div class="countdown-3d">
+            <h2 class="countdown-title">⏳ Countdown to Our Next Meeting</h2>
+            <div class="timer-3d">
+                <div class="timer-block">
+                    <div class="timer-cube">
+                        <div class="cube-face cube-front">
+                            <span class="timer-number-3d" id="virtualDays">00</span>
+                            <span class="timer-label-3d">Days</span>
+                        </div>
+                        <div class="cube-face cube-back">
+                            <span class="timer-number-3d" id="virtualDays2">00</span>
+                            <span class="timer-label-3d">Days</span>
+                        </div>
+                        <div class="cube-face cube-right"></div>
+                        <div class="cube-face cube-left"></div>
+                        <div class="cube-face cube-top"></div>
+                        <div class="cube-face cube-bottom"></div>
+                    </div>
+                </div>
+                <!-- Repeat untuk Hours, Minutes, Seconds (sederhanakan saja) -->
+            </div>
+            <div style="display: flex; justify-content: center; gap: 30px; margin-top: 30px;">
+                <div style="color: white;"><span id="virtualHours">00</span> Hours</div>
+                <div style="color: white;"><span id="virtualMinutes">00</span> Minutes</div>
+                <div style="color: white;"><span id="virtualSeconds">00</span> Seconds</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer style="text-align: center; color: rgba(255,255,255,0.5); padding: 30px; margin-top: 50px;">
+            <p>Made with 💖 in Virtual World</p>
+            <p style="font-size: 0.8rem;">© 2024 Virtual Valentine | For My Beautiful Girlfriend</p>
+        </footer>
+    </div>
+
+    <script>
+        // YouTube Player API
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtubeAudio', {
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+        
+        function onPlayerReady(event) {
+            player.setVolume(30);
+            player.playVideo();
+            
+            // FIX: Browser memblokir autoplay audio. 
+            // Kode ini memaksa musik berputar saat user mengklik layar pertama kali.
+            document.body.addEventListener('click', function() {
+                player.playVideo();
+            }, { once: true });
+        }
+
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create Floating Hearts
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 500);
+        }
+
+        // Virtual Actions
+        function showVirtualHug() {
+            const message = document.getElementById('vrMessage');
+            message.innerHTML = '🤗 *Menerima virtual hug hangat* 🤗';
+            message.style.animation = 'none';
+            message.offsetHeight;
+            message.style.animation = 'fadeIn 0.5s';
+            
+            // Create heart burst
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHeartAtRandom();
+                }, i * 50);
+            }
+        }
+
+        function showVirtualKiss() {
+            const message = document.getElementById('vrMessage');
+            message.innerHTML = '💋 *Virtual kiss for you* 💋';
+            message.style.animation = 'none';
+            message.offsetHeight;
+            message.style.animation = 'fadeIn 0.5s';
+            
+            // Create kiss effect
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.innerHTML = '💋';
+                    kiss.style.position = 'fixed';
+                    kiss.style.left = '50%';
+                    kiss.style.top = '50%';
+                    kiss.style.fontSize = '40px';
+                    kiss.style.zIndex = '9999';
+                    kiss.style.pointerEvents = 'none';
+                    kiss.style.animation = 'floatUp 2s forwards';
+                    document.body.appendChild(kiss);
+                    
+                    setTimeout(() => kiss.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        function createStarShower() {
+            const message = document.getElementById('vrMessage');
+            message.innerHTML = '✨ *Selamat menikmati hujan bintang!* ✨';
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.innerHTML = '⭐';
+                    star.style.position = 'fixed';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = '-10%';
+                    star.style.fontSize = (Math.random() * 30 + 10) + 'px';
+                    star.style.zIndex = '9999';
+                    star.style.pointerEvents = 'none';
+                    star.style.animation = `floatUp ${Math.random() * 3 + 2}s linear forwards`;
+                    document.body.appendChild(star);
+                    
+                    setTimeout(() => star.remove(), 5000);
+                }, i * 50);
+            }
+        }
+
+        function createHeartAtRandom() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = '30px';
+            heart.style.zIndex = '9999';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'floatUp 2s forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        function showMemory(num) {
+            const memories = [
+                "Saat pertama kali kita bertemu, hatiku bergetar ✨",
+                "Ulang tahun paling berkesan bersamamu 🎂",
+                "Liburan yang indah, sayang di sampingku 🌴",
+                "Menonton film sambil berpelukan 🎬",
+                "Makan malam romantis denganmu 🍽️",
+                "Momen spesial yang tak terlupakan 💍"
+            ];
+            
+            const message = document.getElementById('vrMessage');
+            message.innerHTML = '💭 ' + memories[num-1] + ' 💭';
+            message.style.animation = 'none';
+            message.offsetHeight;
+            message.style.animation = 'fadeIn 0.5s';
+        }
+
+        // Countdown
+        function updateVirtualCountdown() {
+            const now = new Date();
+            const targetDate = new Date(now);
+            targetDate.setDate(targetDate.getDate() + 7);
+            
+            const diff = targetDate - now;
+            
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('virtualDays').textContent = days.toString().padStart(2, '0');
+                document.getElementById('virtualDays2').textContent = days.toString().padStart(2, '0');
+                document.getElementById('virtualHours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('virtualMinutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('virtualSeconds').textContent = seconds.toString().padStart(2, '0');
+            }
+        }
+
+        // Add animation style
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        window.onload = function() {
+            createStars();
+            createFloatingHearts();
+            updateVirtualCountdown();
+            setInterval(updateVirtualCountdown, 1000);
+            
+            // Welcome message
+            setTimeout(() => {
+                const welcome = document.createElement('div');
+                welcome.style.position = 'fixed';
+                welcome.style.top = '50%';
+                welcome.style.left = '50%';
+                welcome.style.transform = 'translate(-50%, -50%)';
+                welcome.style.background = 'rgba(255,77,109,0.9)';
+                welcome.style.color = 'white';
+                welcome.style.padding = '30px 50px';
+                welcome.style.borderRadius = '50px';
+                welcome.style.fontSize = '2rem';
+                welcome.style.zIndex = '10000';
+                welcome.style.boxShadow = '0 0 50px #ff4d6d';
+                welcome.style.animation = 'fadeIn 1s, fadeOut 1s 2s forwards';
+                welcome.innerHTML = '❤️ Welcome to Our Virtual World ❤️';
+                document.body.appendChild(welcome);
+                
+                setTimeout(() => welcome.remove(), 3000);
+            }, 1000);
+        };
+
+        // Load YouTube API
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    </script>
+</body>
+</html>
